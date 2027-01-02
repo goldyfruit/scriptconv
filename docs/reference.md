@@ -26,8 +26,8 @@ uv pip install --prerelease=allow "scriptconv[normalize,pt]"
 shows the order of the stages.
 
 ```python
-from scriptconv.frontend import (FRONTEND_VERSION, WHOLE_TEXT_LIMIT, Chunk, FrontendConfig, Stages,
-                                 TextFrontend, spoken_normalizer)
+from scriptconv.frontend import (FRONTEND_VERSION, WHOLE_TEXT_LIMIT, Chunk, Corrections, FrontendConfig, Phonemes,
+                                 Stages, TextFrontend, espeak_corrections, parts_of, spoken_normalizer)
 from scriptconv.phonemizers import Alphabet, Phonemizer
 
 frontend = TextFrontend(FrontendConfig("en", Phonemizer.GRAPHEMES, Alphabet.GRAPHEMES))
@@ -35,7 +35,7 @@ frontend = TextFrontend(FrontendConfig("en", Phonemizer.GRAPHEMES, Alphabet.GRAP
 
 | Method | Returns | What it does |
 |---|---|---|
-| `prepare(text, stages=None)` | `str` | The text after the normalise, casing and diacritize stages, for an engine that reads text, not phonemes |
+| `prepare(text, stages=None)` | `str`, or a list of parts for a sequence | The text after the normalise, casing and diacritize stages, for an engine that reads text, not phonemes |
 | `phonemize(text, stages=None)` | `list[list[str]]` | One list of phonemes for each chunk |
 | `phonemize_lazy(text, stages=None)` | iterator of `list[str]` | The same chunks, each read when the caller asks for it |
 | `phonemize_flat(text, stages=None)` | `list[str]` | All the phonemes as one list, for training: the `none` chunk |
@@ -50,6 +50,15 @@ frontend.prepare("Hi there. Bye!")                  # 'Hi there. Bye!'
 frontend.phonemize("Hi there. Bye!")                # [['h', 'i', ' ', 't', 'h', 'e', 'r', 'e'], ['b', 'y', 'e']]
 frontend.phonemize_flat("Hi there. Bye!")           # ['h', 'i', ' ', 't', 'h', 'e', 'r', 'e', ' ', 'b', 'y', 'e']
 frontend.phonemize("Hi there. Bye!", Stages(chunk="none"))   # [['h', 'i', ' ', 't', 'h', 'e', 'r', 'e', ' ', 'b', 'y', 'e']]
+```
+
+The `text` of `prepare`, `phonemize`, `phonemize_lazy`, `phonemize_flat` and `segments` is a `str`, or a
+sequence of `str` and `Phonemes` parts. `Phonemes(symbols, text=None)` holds symbols that no stage reads, and
+`parts_of(text)` gives the parts of a `str` that writes them as `[[...]]` blocks.
+
+```python
+parts_of("Say [[ab]] now.") == ["Say ", Phonemes("ab"), " now."]  # True
+frontend.phonemize_flat(["Say ", Phonemes(["X"]), " now."])  # ['s', 'a', 'y', ' ', 'X', ' ', 'n', 'o', 'w']
 ```
 
 `prepare` leaves a text that has no normaliser as it is. `phonemize` cuts at
@@ -88,6 +97,7 @@ class FrontendConfig:
     strict: bool = False
     whole_text_limit: Optional[int] = 1750
     pause_at_all_marks: bool = False
+    corrections: Optional[Corrections] = None
 ```
 
 `Stages.chunk` takes a `Chunk` or its value. Another value raises
@@ -97,6 +107,18 @@ class FrontendConfig:
 [chunk.value for chunk in Chunk]   # ['sentence', 'clause', 'paragraph', 'none']
 Stages(chunk="clause").chunk.value   # 'clause'
 Stages(chunk="word")               # ValueError: chunk 'word' is not one of 'sentence', 'clause', 'paragraph', 'none'
+```
+
+`Corrections` holds what [Corrections](frontend.md#corrections) describes, and
+`espeak_corrections()` returns those of the espeak backend. It raises
+`ImportError` when `scriptconv-copyleft` is missing.
+
+```python
+@dataclass(frozen=True)
+class Corrections:
+    respell: Optional[Callable[[str, str], str]] = None
+    correct: Optional[Callable[[str, str, str], str]] = None
+    revision: Optional[str] = None
 ```
 
 `spoken_normalizer()` returns `text2spoken.normalize`, the hook for
@@ -248,12 +270,14 @@ class PhonemizerIdentity:
     lang: str
     revision: Optional[str] = None
     frontend: Optional[int] = None
+    corrections: Optional[str] = None
 ```
 
 `frontend` is `None` for a backend called directly, and it tells which
 revision `revision` holds. Compare an identity from `backend.identity(lang)`
 with another from a backend, and one from `TextFrontend.identity()` with
-another from a frontend.
+another from a frontend. `corrections` is the revision of the corrections of
+the frontend, `""` when they have none, and `None` without corrections.
 
 ```python
 first = PhonemizerIdentity("tugaphone", "tugaphone", "1.0", "pt-PT", revision="a")
@@ -398,6 +422,7 @@ normalize_script_tag("klingon")      # None
 | `Script`, `SCRIPT_REGISTRY`, `char_script`, `detect_script`, `script_distribution`, `script_runs`, `base_direction`, `lang_to_script`, `script_to_langs` | [scripts.md](scripts.md) |
 | `Notation`, `UnknownSymbolError`, `NotationInfo`, `NOTATION_INFO`, `convert`, `can_convert`, `convert_batch`, `looks_like_ipa` and the `*_to_ipa` and `ipa_to_*` functions | [notation.md](notation.md) |
 | `decompose_hangul`, `hira_to_kana`, `kana_to_hira` | [translit.md](translit.md) |
+| `Spellings` | [spellings.md](spellings.md) |
 | `cangjie_code`, `to_cangjie`, `to_pinyin`, `to_bopomofo` | [translit.md](translit.md) and [readings.md](readings.md) |
 | `Convention`, `Transition`, `CONVENTION_REGISTRY`, `conventions_for`, `restyle`, `strip`, `apply`, `detect_convention` | [conventions.md](conventions.md) |
 | `Representation`, `REPRESENTATIONS` | [graph.md](graph.md) |

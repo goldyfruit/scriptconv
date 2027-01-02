@@ -1,8 +1,8 @@
 """The expected public API of scriptconv, for ``tests/test_public_api.py``."""
 
-# Python 3.14 prints ``Optional[X]`` as ``X | None``, so the constructor signatures of these classes are
-# pinned without annotations: parameter names, kinds and defaults.
-UNANNOTATED = {"BasePhonemizer", "GraphemePhonemizer", "TextFrontend"}
+# Python 3.14 prints ``Optional[X]`` as ``X | None`` and a ``Union`` with ``|``, so the signatures of
+# these classes and functions are pinned without annotations: parameter names, kinds and defaults.
+UNANNOTATED = {"BasePhonemizer", "GraphemePhonemizer", "TextFrontend", "parts_of"}
 
 CORE = {
     "CONVENTION_REGISTRY": None,
@@ -58,6 +58,9 @@ CORE = {
         ("reference", "''"),
     ],
     "SCRIPT_REGISTRY": None,
+    "Spellings": [
+        ("replacements", "required"),
+    ],
     "Script": [
         ("iso15924", "required"),
         ("name", "required"),
@@ -221,6 +224,7 @@ PHONEMIZERS = {
         ("lang", "required"),
         ("revision", "None"),
         ("frontend", "None"),
+        ("corrections", "None"),
     ],
     "RawPhonemizedChunks": None,
     "Segment": [
@@ -258,6 +262,11 @@ FRONTEND = {
         ("PARAGRAPH", "paragraph"),
         ("SENTENCE", "sentence"),
     ],
+    "Corrections": [
+        ("respell", "None"),
+        ("correct", "None"),
+        ("revision", "None"),
+    ],
     "FRONTEND_VERSION": None,
     "FrontendConfig": [
         ("lang", "required"),
@@ -271,6 +280,11 @@ FRONTEND = {
         ("strict", "False"),
         ("whole_text_limit", "1750"),
         ("pause_at_all_marks", "False"),
+        ("corrections", "None"),
+    ],
+    "Phonemes": [
+        ("symbols", "required"),
+        ("text", "None"),
     ],
     "Stages": [
         ("normalize", "None"),
@@ -282,6 +296,8 @@ FRONTEND = {
     ],
     "TextFrontend": "(config, backend=None)",
     "WHOLE_TEXT_LIMIT": None,
+    "espeak_corrections": "() -> scriptconv.corrections.Corrections",
+    "parts_of": "(text)",
     "spoken_normalizer": "() -> Callable[[str, str], str]",
 }
 
@@ -411,12 +427,19 @@ UNICODE_CODEPOINT_PHONEMIZER_MEMBERS = {
     "word_break": "(self)",
 }
 
+SPELLINGS_MEMBERS = {
+    "apply": "(self, text)",
+    "from_dir": "(directory, lang)",
+    "from_path": "(path)",
+}
+
 METHODS = {
     "BasePhonemizer": BASE_PHONEMIZER_MEMBERS,
     "Convention": CONVENTION_MEMBERS,
     "ConversionGraph": CONVERSION_GRAPH_MEMBERS,
     "GraphemePhonemizer": GRAPHEME_PHONEMIZER_MEMBERS,
     "PhonemizerIdentity": PHONEMIZER_IDENTITY_MEMBERS,
+    "Spellings": SPELLINGS_MEMBERS,
     "TextFrontend": TEXT_FRONTEND_MEMBERS,
     "UnicodeCodepointPhonemizer": UNICODE_CODEPOINT_PHONEMIZER_MEMBERS,
 }

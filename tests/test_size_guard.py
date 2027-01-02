@@ -12,12 +12,13 @@ ROOT = Path(__file__).resolve().parents[1]
 MAX_MODULE_LINES = 800
 MAX_FUNCTION_LINES = 80
 COPIED_ENGINES = ("scriptconv/phonemizers/_thirdparty/", "scriptconv/phonemizers/_vendored/",
-                  "scriptconv/phonemizers/f5tts/pinyin_tokens.py")
+                  "scriptconv/phonemizers/f5tts/pinyin_tokens.py",
+                  "scriptconv/phonemizers/zh_num/num.py")
 
 # The value is the largest size that the module or function may have.
 # An entry leaves a list when it is within the limit.
 LONG_MODULES = {
-    "scriptconv/frontend.py": 1473,  # tasks S30 to S34 remove it
+    "scriptconv/frontend.py": 1433,  # tasks S30 to S34 remove it
 }
 
 LONG_FUNCTIONS = {}  # key: "path::function" or "path::Class.method"

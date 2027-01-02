@@ -175,6 +175,27 @@ def clause_texts(sentence: str) -> List[str]:
     return clauses
 
 
+def with_gaps(text: str, chunks: List[str]) -> List[Tuple[str, str]]:
+    """*text* as ``(gap, chunk)`` pairs, for *chunks* found in order in *text*.
+
+    The gaps and chunks joined give *text* back.
+    """
+    pairs = []
+    start = 0
+    for chunk in chunks:
+        found = text.find(chunk, start)
+        pairs.append((text[start:found], chunk))
+        start = found + len(chunk)
+    if start < len(text):
+        pairs.append((text[start:], ""))
+    return pairs
+
+
+def paragraphs(text: str) -> List[str]:
+    """*text* cut at its blank-line breaks."""
+    return _PARAGRAPH_BREAK.split(text)[::2]
+
+
 @functools.lru_cache(maxsize=64)
 def _chunk_splitter(delimiters: Tuple[str, ...]) -> "re.Pattern[str]":
     # ":" and ";" cut only before whitespace, so "16:30", "EU:n" and the Bengali

@@ -1,5 +1,78 @@
 # Changelog
 
+## [0.0.4a262](https://github.com/TigreGotico/scriptconv/tree/0.0.4a262) (2027-01-02)
+
+[Full Changelog](https://github.com/TigreGotico/scriptconv/compare/0.0.4a261...0.0.4a262)
+
+**Merged pull requests:**
+
+- feat: a text for the frontend can be a sequence of text parts and Phonemes [\#677](https://github.com/TigreGotico/scriptconv/pull/677) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.0.4a261](https://github.com/TigreGotico/scriptconv/tree/0.0.4a261) (2027-01-02)
+
+[Full Changelog](https://github.com/TigreGotico/scriptconv/compare/0.0.4a260...0.0.4a261)
+
+**Merged pull requests:**
+
+- test: drop the call of a deprecated orthography2ipa function [\#675](https://github.com/TigreGotico/scriptconv/pull/675) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.0.4a260](https://github.com/TigreGotico/scriptconv/tree/0.0.4a260) (2027-01-02)
+
+[Full Changelog](https://github.com/TigreGotico/scriptconv/compare/0.0.4a259...0.0.4a260)
+
+**Merged pull requests:**
+
+- fix: a stage or a correction whose result is no text follows the failure policy; the backend gets the language by position [\#671](https://github.com/TigreGotico/scriptconv/pull/671) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.0.4a259](https://github.com/TigreGotico/scriptconv/tree/0.0.4a259) (2027-01-02)
+
+[Full Changelog](https://github.com/TigreGotico/scriptconv/compare/0.0.4a258...0.0.4a259)
+
+**Merged pull requests:**
+
+- feat\(frontend\): add an opt-in step that corrects what an engine misreads [\#608](https://github.com/TigreGotico/scriptconv/pull/608) ([goldyfruit](https://github.com/goldyfruit))
+
+## [0.0.4a258](https://github.com/TigreGotico/scriptconv/tree/0.0.4a258) (2027-01-02)
+
+[Full Changelog](https://github.com/TigreGotico/scriptconv/compare/0.0.4a257...0.0.4a258)
+
+**Merged pull requests:**
+
+- fix: a spellings value that is no language tag gives a warning; more characters are part of their word [\#668](https://github.com/TigreGotico/scriptconv/pull/668) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.0.4a257](https://github.com/TigreGotico/scriptconv/tree/0.0.4a257) (2027-01-01)
+
+[Full Changelog](https://github.com/TigreGotico/scriptconv/compare/0.0.4a256...0.0.4a257)
+
+**Merged pull requests:**
+
+- fix: the Chinese backends read a number in the digits of any script [\#665](https://github.com/TigreGotico/scriptconv/pull/665) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.0.4a256](https://github.com/TigreGotico/scriptconv/tree/0.0.4a256) (2027-01-01)
+
+[Full Changelog](https://github.com/TigreGotico/scriptconv/compare/0.0.4a255...0.0.4a256)
+
+**Merged pull requests:**
+
+- fix: a joiner is part of its word, and only a language tag names a spellings file [\#663](https://github.com/TigreGotico/scriptconv/pull/663) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.0.4a255](https://github.com/TigreGotico/scriptconv/tree/0.0.4a255) (2027-01-01)
+
+[Full Changelog](https://github.com/TigreGotico/scriptconv/compare/0.0.4a254...0.0.4a255)
+
+**Merged pull requests:**
+
+- refactor: make the Chinese number rules an engine package [\#659](https://github.com/TigreGotico/scriptconv/pull/659) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.0.4a254](https://github.com/TigreGotico/scriptconv/tree/0.0.4a254) (2027-01-01)
+
+[Full Changelog](https://github.com/TigreGotico/scriptconv/compare/0.0.4a253...0.0.4a254)
+
+**Merged pull requests:**
+
+- feat: a text step that replaces words with their spellings [\#661](https://github.com/TigreGotico/scriptconv/pull/661) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- docs: a text step is code of scriptconv [\#657](https://github.com/TigreGotico/scriptconv/pull/657) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.4a253](https://github.com/TigreGotico/scriptconv/tree/0.0.4a253) (2027-01-01)
 
 [Full Changelog](https://github.com/TigreGotico/scriptconv/compare/0.0.4a252...0.0.4a253)
@@ -318,11 +391,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/scriptconv/compare/0.0.4a212...0.0.4a213)
 
-**Merged pull requests:**
-
-- fix: bound the reader cache of TextFrontend, and a strict xfail for each open defect [\#554](https://github.com/TigreGotico/scriptconv/pull/554) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- refactor: one language attribute and one lazy import for the backends [\#553](https://github.com/TigreGotico/scriptconv/pull/553) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.0.4a212](https://github.com/TigreGotico/scriptconv/tree/0.0.4a212) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/scriptconv/compare/0.0.4a211...0.0.4a212)
@@ -331,50 +399,25 @@
 
 [Full Changelog](https://github.com/TigreGotico/scriptconv/compare/0.0.4a210...0.0.4a211)
 
-**Merged pull requests:**
-
-- feat: a version for each Phonemizer value, and tests for the consumer surface and the revision promise [\#551](https://github.com/TigreGotico/scriptconv/pull/551) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- feat: the frontend returns the unread runs of each chunk [\#549](https://github.com/TigreGotico/scriptconv/pull/549) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.0.4a210](https://github.com/TigreGotico/scriptconv/tree/0.0.4a210) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/scriptconv/compare/0.0.4a209...0.0.4a210)
-
-**Merged pull requests:**
-
-- fix: the Arabic diacritizer restores a hamza that the text does not spell [\#548](https://github.com/TigreGotico/scriptconv/pull/548) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.0.4a209](https://github.com/TigreGotico/scriptconv/tree/0.0.4a209) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/scriptconv/compare/0.0.4a208...0.0.4a209)
 
-**Merged pull requests:**
-
-- fix: a mark glued between two words ends the word [\#547](https://github.com/TigreGotico/scriptconv/pull/547) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.0.4a208](https://github.com/TigreGotico/scriptconv/tree/0.0.4a208) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/scriptconv/compare/0.0.4a207...0.0.4a208)
-
-**Merged pull requests:**
-
-- refactor: shorter comments in mul and notation, one cache key in the Nakdimon loader [\#542](https://github.com/TigreGotico/scriptconv/pull/542) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.0.4a207](https://github.com/TigreGotico/scriptconv/tree/0.0.4a207) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/scriptconv/compare/0.0.4a206...0.0.4a207)
 
-**Merged pull requests:**
-
-- fix\(docs\): the identity page no longer pins the library version [\#543](https://github.com/TigreGotico/scriptconv/pull/543) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.0.4a206](https://github.com/TigreGotico/scriptconv/tree/0.0.4a206) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/scriptconv/compare/0.0.4a205...0.0.4a206)
-
-**Merged pull requests:**
-
-- docs: split the phonemizer reference; CLI, identity, diacritics, offline and troubleshooting pages [\#534](https://github.com/TigreGotico/scriptconv/pull/534) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.0.4a205](https://github.com/TigreGotico/scriptconv/tree/0.0.4a205) (2026-12-02)
 
