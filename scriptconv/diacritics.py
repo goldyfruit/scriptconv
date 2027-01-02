@@ -58,6 +58,7 @@ Georgian letter of that kind:
   stress acute composes to a precomposed form such as á, but á is not a
   Latvian letter, so strip removes the acute.
 """
+import difflib
 import functools
 import hashlib
 import logging
@@ -65,7 +66,7 @@ import re
 import threading
 import unicodedata
 from pathlib import Path
-from typing import Optional
+from typing import List, Optional, Tuple
 
 from scriptconv.downloads import ModelDownloadError, cache_dir, fetch
 from scriptconv.graph import Edge
@@ -588,3 +589,30 @@ def register(graph) -> None:
         Edge(DIACRITIZED, "text",
              lambda text, lang="und", **_: strip_diacritics(text, lang),
              lossless=False))
+
+
+def _mark_groups(text: str) -> List[Tuple[str, str]]:
+    """*text* in NFD as ``(character, combining marks after it)`` pairs."""
+    groups: List[Tuple[str, str]] = []
+    for char in unicodedata.normalize("NFD", text):
+        if groups and unicodedata.category(char) == "Mn":
+            groups[-1] = (groups[-1][0], groups[-1][1] + char)
+        else:
+            groups.append((char, ""))
+    return groups
+
+
+def _added_marks(text: str, marked: str) -> str:
+    """*text* with the combining marks that *marked* adds to its characters.
+
+    A diacritizer can change letters, as Arabic alif maqsura or a tatweel. The
+    characters of *text* stay, and each one that *marked* keeps takes the marks
+    that *marked* adds to it, so the marks are the only change.
+    """
+    before, after = _mark_groups(text), _mark_groups(marked)
+    added = [""] * len(before)
+    matcher = difflib.SequenceMatcher(None, [c for c, _ in before], [c for c, _ in after], autojunk=False)
+    for i, j, size in matcher.get_matching_blocks():
+        for k in range(size):
+            added[i + k] = "".join(m for m in after[j + k][1] if m not in before[i + k][1])
+    return unicodedata.normalize("NFC", "".join(char + own + extra for (char, own), extra in zip(before, added)))

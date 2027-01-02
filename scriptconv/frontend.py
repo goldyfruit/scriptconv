@@ -65,7 +65,6 @@ differences stay:
 """
 import copy
 import dataclasses
-import difflib
 import enum
 import functools
 import importlib.util
@@ -78,7 +77,7 @@ from importlib import metadata
 from typing import Callable, Dict, Iterable, Iterator, List, Mapping, Optional, Sequence, Tuple, Union
 
 from scriptconv.corrections import Corrections, corrected_segments, espeak_corrections
-from scriptconv.diacritics import _DIACRITIZER_PACKAGES, _diacritizer_family, diacritize
+from scriptconv.diacritics import _DIACRITIZER_PACKAGES, _added_marks, _diacritizer_family, diacritize
 from scriptconv.graph import ConversionGraph, Edge
 from scriptconv.parts import Part, Phonemes, Text, _normal_parts, parts_of
 from scriptconv.phonemizers.base import (
@@ -521,33 +520,6 @@ def _join(pieces: Iterable[_Piece], space: Segment) -> _Piece:
     else:
         joined.unread = tuple(run for _, _, unread in texts for run in unread)
     return joined
-
-
-def _mark_groups(text: str) -> List[Tuple[str, str]]:
-    """*text* in NFD as ``(character, combining marks after it)`` pairs."""
-    groups: List[Tuple[str, str]] = []
-    for char in unicodedata.normalize("NFD", text):
-        if groups and unicodedata.category(char) == "Mn":
-            groups[-1] = (groups[-1][0], groups[-1][1] + char)
-        else:
-            groups.append((char, ""))
-    return groups
-
-
-def _added_marks(text: str, marked: str) -> str:
-    """*text* with the combining marks that *marked* adds to its characters.
-
-    A diacritizer can change letters, as Arabic alif maqsura or a tatweel. The
-    characters of *text* stay, and each one that *marked* keeps takes the marks
-    that *marked* adds to it, so the marks are the only change.
-    """
-    before, after = _mark_groups(text), _mark_groups(marked)
-    added = [""] * len(before)
-    matcher = difflib.SequenceMatcher(None, [c for c, _ in before], [c for c, _ in after], autojunk=False)
-    for i, j, size in matcher.get_matching_blocks():
-        for k in range(size):
-            added[i + k] = "".join(m for m in after[j + k][1] if m not in before[i + k][1])
-    return unicodedata.normalize("NFC", "".join(char + own + extra for (char, own), extra in zip(before, added)))
 
 
 class TextFrontend:
